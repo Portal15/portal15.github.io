@@ -6,6 +6,7 @@ window.portfolioPhotos = {
   "spelllegacy-1": "assets/photos/spelllegacy/accio-demo.webp",
   "omega-1": "assets/photos/omega/lecture.jpg",
   "omega-2": "assets/photos/omega/team.jpg",
+  "omega-students": "assets/photos/omega/students.webp",
   "assembler-1": "assets/photos/assembler/overview.png",
   "assembler-2": "assets/photos/assembler/grade-notice.png",
   "portfolio-bot-workflow": "assets/photos/portfolio-bot/workflow.png",
