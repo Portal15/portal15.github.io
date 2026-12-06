@@ -126,9 +126,8 @@ h2{font-size:clamp(1.95rem,3.3vw,3.25rem)}
 .minecraft-cover img{object-position:right center}
 .info{margin-top:68px;border-top:1px solid var(--line);padding-block-start:36px}
 .story h2{font:570 1.55rem/1.25 var(--font);margin-bottom:9px}
-#about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(18px,4vw,56px);align-items:start}
+#about{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
 #about p{max-width:60ch;font-size:clamp(1.06rem,1.6vw,1.24rem);line-height:1.8}
-@media(max-width:640px){#about{grid-template-columns:1fr;gap:12px}}
 #contact{display:flex;align-items:center;justify-content:space-between;gap:25px;background:var(--surface);padding:clamp(26px,4vw,54px);border:0;border-radius:16px}
 #contact .primary,#contact .secondary{margin-top:13px}
 #contact .secondary{margin-inline-start:17px}
