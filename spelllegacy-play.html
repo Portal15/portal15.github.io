@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#18252b">
+  <title>SpellLegacy | הדגמת לחשים</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2016%2016%27%20shape-rendering%3D%27crispEdges%27%3E%3Crect%20width%3D%2716%27%20height%3D%2716%27%20rx%3D%272%27%20fill%3D%27%2320342b%27/%3E%3Cpath%20d%3D%27M3%2012h1v-1h1v-1h1V9h1V8h1V7h1V6h1V5h2v2h-1v1h-1v1H9v1H8v1H7v1H6v1H5v1H3z%27%20fill%3D%27%23d6db9b%27/%3E%3Cpath%20d%3D%27M5%202h1v2h2v1H6v2H5V5H3V4h2z%27%20fill%3D%27%23bfead1%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/spell-game/game.css">
+</head>
+<body>
+  <main id="game" class="game" data-spell="diffindo">
+    <div id="world" class="world" role="img" aria-label="קרחת יער תלת־ממדית. דמות בגלימה סגולה עומדת מולכם." aria-describedby="instructions"></div>
+
+    <header class="game-top">
+      <div class="game-title">
+        <span class="title-icon" aria-hidden="true"><canvas id="brand-wand" width="16" height="16"></canvas></span>
+        <div>
+          <h1 dir="ltr">SpellLegacy</h1>
+          <p>הדגמת לחשים</p>
+        </div>
+      </div>
+      <nav class="game-nav" aria-label="ניווט">
+        <button id="reset" class="game-button" type="button" disabled>איפוס</button>
+        <a class="game-button" href="spelllegacy.html#spelllegacy-demo">חזרה לפרויקט</a>
+      </nav>
+    </header>
+
+    <p id="game-status" class="game-status" role="status"></p>
+
+    <div id="reticle" class="reticle" aria-hidden="true"></div>
+
+    <div class="inventory" aria-label="מדדים וציוד">
+      <div class="vitals">
+        <canvas id="hearts" width="90" height="9" role="img" aria-label="10 לבבות מלאים"></canvas>
+        <canvas id="hunger" width="90" height="9" role="img" aria-label="10 יחידות רעב מלאות"></canvas>
+      </div>
+      <ol class="hotbar" aria-label="סרגל ציוד נעול">
+        <li class="selected" aria-label="שרביט, משבצת פעילה"><canvas id="inventory-wand" width="16" height="16" aria-hidden="true"></canvas></li>
+        <li aria-label="ריק"></li><li aria-label="ריק"></li><li aria-label="ריק"></li><li aria-label="ריק"></li>
+        <li aria-label="ריק"></li><li aria-label="ריק"></li><li aria-label="ריק"></li><li aria-label="ריק"></li>
+      </ol>
+      <p id="instructions" class="desktop-instructions"><bdi>WASD</bdi> או חצים לתנועה <span>·</span> גרירה לכיוון <span>·</span> לחיצה להטלה <span>·</span> <bdi>F</bdi> להחלפת לחש</p>
+    </div>
+
+    <div class="move-pad" role="group" aria-label="תנועה">
+      <button type="button" class="game-button move-up" data-move="up" aria-label="תנועה קדימה" disabled><i aria-hidden="true"></i></button>
+      <button type="button" class="game-button move-left" data-move="left" aria-label="תנועה שמאלה" disabled><i aria-hidden="true"></i></button>
+      <button type="button" class="game-button move-down" data-move="down" aria-label="תנועה אחורה" disabled><i aria-hidden="true"></i></button>
+      <button type="button" class="game-button move-right" data-move="right" aria-label="תנועה ימינה" disabled><i aria-hidden="true"></i></button>
+    </div>
+
+    <div class="actions" role="group" aria-label="פעולות לחשים">
+      <p class="touch-hint">גרירה לכיוון</p>
+      <button id="cast" class="game-button cast" type="button" disabled>הטלת לחש</button>
+      <button id="switch" class="game-button switch" type="button" aria-label="החלפת לחש. הלחש הפעיל Diffindo" aria-keyshortcuts="F" disabled>
+        <canvas id="spell-icon" class="spell-icon" width="16" height="16" aria-hidden="true"></canvas>
+        <span class="switch-label"><bdi id="spell-name">Diffindo</bdi><span>החלפת לחש</span></span>
+        <kbd aria-hidden="true">F</kbd>
+      </button>
+    </div>
+
+    <div id="game-message" class="game-message" role="status">
+      <p id="message-text">טוען את העולם…</p>
+      <button id="retry" class="game-button" type="button" hidden>טעינה מחדש</button>
+    </div>
+    <noscript><div class="game-message"><p>כדי לשחק צריך לאפשר JavaScript בדפדפן.</p></div></noscript>
+  </main>
+  <script type="module">
+    import('./assets/spell-game/game.js').catch((error) => {
+      console.error('SpellLegacy could not start', error);
+      document.querySelector('#message-text').textContent = 'העולם לא נטען. ייתכן שהדפדפן לא תומך בתלת־ממד.';
+      const retry = document.querySelector('#retry');
+      retry.hidden = false;
+      retry.addEventListener('click', () => location.reload(), { once: true });
+    });
+  </script>
+</body>
+</html>
