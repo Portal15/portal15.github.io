@@ -574,7 +574,7 @@ surface.addEventListener('webglcontextlost', (event) => {
   contextLost = true;
   clearInputs();
   game.classList.remove('is-playing');
-  messageText.textContent = 'תצוגת התלת־ממד הופסקה.';
+  messageText.textContent = 'תצוגת התלת-ממד הופסקה.';
   retry.hidden = message.hidden = false;
 });
 surface.addEventListener('webglcontextrestored', () => {

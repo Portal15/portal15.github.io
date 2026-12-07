@@ -10,7 +10,7 @@
 </head>
 <body>
   <main id="game" class="game" data-spell="diffindo">
-    <div id="world" class="world" role="img" aria-label="קרחת יער תלת־ממדית. דמות בגלימה סגולה עומדת מולכם." aria-describedby="instructions"></div>
+    <div id="world" class="world" role="img" aria-label="קרחת יער תלת-ממדית. דמות בגלימה סגולה עומדת מולכם." aria-describedby="instructions"></div>
 
     <header class="game-top">
       <div class="game-title">
@@ -69,7 +69,7 @@
   <script type="module">
     import('./assets/spell-game/game.js').catch((error) => {
       console.error('SpellLegacy could not start', error);
-      document.querySelector('#message-text').textContent = 'העולם לא נטען. ייתכן שהדפדפן לא תומך בתלת־ממד.';
+      document.querySelector('#message-text').textContent = 'העולם לא נטען. ייתכן שהדפדפן לא תומך בתלת-ממד.';
       const retry = document.querySelector('#retry');
       retry.hidden = false;
       retry.addEventListener('click', () => location.reload(), { once: true });
