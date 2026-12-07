@@ -13,10 +13,30 @@ for (const figure of document.querySelectorAll('[data-slot]')) {
     caption.hidden = false;
     button.onclick = () => {
       const dialog = document.createElement('dialog');
+      dialog.className = 'gallery-dialog';
       dialog.setAttribute('aria-label', image.alt);
+
       const close = document.createElement('button');
-      close.textContent = 'סגירה';
+      close.type = 'button';
+      close.className = 'gallery-close';
+      close.setAttribute('aria-label', 'סגירת תמונה');
+      close.autofocus = true;
       close.onclick = () => dialog.close();
+
+      const isBackdrop = (event) => {
+        if (event.target !== dialog) return false;
+        const { left, right, top, bottom } = dialog.getBoundingClientRect();
+        return event.clientX < left || event.clientX >= right
+          || event.clientY < top || event.clientY >= bottom;
+      };
+      let pressedBackdrop = false;
+      dialog.onpointerdown = (event) => {
+        pressedBackdrop = isBackdrop(event);
+      };
+      dialog.onclick = (event) => {
+        if (pressedBackdrop && isBackdrop(event)) dialog.close();
+      };
+
       dialog.append(close, image.cloneNode());
       document.body.append(dialog);
       dialog.onclose = () => { dialog.remove(); button.focus(); };

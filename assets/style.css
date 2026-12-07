@@ -168,10 +168,60 @@ details p{padding-top:9px}
 .case-team button{padding:0;border-radius:13px;overflow:hidden}
 .case-team img{display:block;width:100%;height:auto;max-height:none}
 .case-team figcaption{margin-block-start:6px;font-size:.9rem}
-dialog{border:0;border-radius:12px;max-width:95vw}
-dialog img{display:block;max-width:85vw;max-height:76vh}
-dialog button{font:inherit;cursor:pointer;margin-bottom:8px}
-dialog::backdrop{background:#122832cb}
+.gallery-dialog {
+  max-width: calc(100% - 2rem);
+  max-height: calc(100% - 2rem);
+  padding: 8px;
+  border: 1px solid #ffffff26;
+  border-radius: 16px;
+  background: #182e39;
+  color: #fff;
+  box-shadow: 0 18px 60px #0b182b66;
+}
+
+.gallery-dialog::backdrop {
+  background: #122832c9;
+  backdrop-filter: blur(3px);
+}
+
+.gallery-dialog img {
+  display: block;
+  max-width: min(80rem, calc(100vw - 3.25rem));
+  max-height: calc(100vh - 7rem);
+  max-height: calc(100dvh - 7rem);
+  border-radius: 9px;
+}
+
+.gallery-close {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 44px;
+  margin-block-end: 8px;
+  padding: 0;
+  border: 1px solid #ffffff40;
+  border-radius: 50%;
+  background: #ffffff14;
+  color: inherit;
+  cursor: pointer;
+}
+
+.gallery-close::before,
+.gallery-close::after {
+  position: absolute;
+  inset: 0;
+  width: 18px;
+  height: 2px;
+  margin: auto;
+  border-radius: 2px;
+  background: currentColor;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.gallery-close::after { transform: rotate(-45deg); }
+.gallery-close:hover { background: #ffffff30; }
+.gallery-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 @media(max-width:800px){.hero{gap:20px}.hero h1{font-size:clamp(2.5rem,6vw,3.55rem)}.cards{--card-gap:15px;row-gap:24px}.terminal{width:78%}}
 @media(max-width:640px){nav{min-height:63px;gap:8px}.brand{font-size:.94rem;gap:7px}nav>div{gap:13px;font-size:.89rem}.contact{padding:4px 11px}.hero{grid-template-columns:1fr;padding:35px 0 34px;gap:31px}.hero h1{font-size:clamp(2.5rem,10vw,3.8rem);margin:12px 0}.lead{font-size:1.06rem}.actions{margin-top:20px}.portrait{--portrait-space-ratio:1.7;width:92%;max-width:415px;justify-self:center}.photo{width:85%;justify-self:center}.case-intro{grid-template-columns:1fr}.cards{row-gap:30px}.cards .card{flex-basis:100%}.card-body{padding:13px 0 0}.sectionhead{padding-block:23px 17px}.info{margin-top:38px;padding-block-start:22px}#contact{display:block}#contact h2{margin-bottom:10px}.case-intro{gap:20px;padding-bottom:20px;margin:20px 0}.case-intro .cover{aspect-ratio:2.6}.terminal{width:60%}.story p{font-size:1rem}.detail{margin-top:12px}.empty{padding:14px 16px}}
 @media(max-width:355px){nav{flex-wrap:wrap;padding-block:8px}.brand{flex:1}nav>div{gap:9px}.hero h1{font-size:2.2rem}}
