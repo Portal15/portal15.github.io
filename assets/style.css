@@ -152,7 +152,7 @@ summary{cursor:pointer;color:var(--accent);font-weight:550}
 details p{padding-top:9px}
 .end{border-top:1px solid var(--line);padding:24px 0;gap:12px;flex-wrap:wrap}
 .slot img{max-height:650px;max-width:100%}
-.slot button{display:grid;place-items:center;width:100%;border:0;background:var(--surface);cursor:zoom-in}
+.slot button{display:grid;place-items:center;width:100%;border:0;background:transparent;cursor:zoom-in}
 .project-page{padding-block-end:calc(78px + env(safe-area-inset-bottom,0px))}
 .project-page .end{justify-content:flex-end}
 .project-back{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--ink);font-weight:550}
